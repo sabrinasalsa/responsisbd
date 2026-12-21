@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsi Sistem Basis Data</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button id="btnHeaderBack" class="back-btn hidden" aria-label="Kembali" title="Kembali">←</button>
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Responsi Sistem Basis Data</h1>
+          <p id="topbarSubtitle">Pilih Modul Praktikum</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="headerPill" class="summary-pill">4 Modul · 0 Soal</span>
+        <button id="btnPutarLain" class="btn btn-ghost btn-sm hidden">↻ Putar Nomor Lain</button>
+        <button id="btnSound" class="btn btn-ghost btn-sm" title="Toggle Suara">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <button id="btnManage" class="btn btn-ghost btn-sm" title="Kelola Soal">
+          ✏️ <span class="btn-label">Kelola Soal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: Pilih Modul -->
+  <section id="homeView" class="page-container">
+    <h2 class="page-title">Pilih Modul</h2>
+    <div class="module-cards-grid">
+      <article class="module-card" data-open-module="2">
+        <div class="module-card-top">
+          <span class="theme-pill">TEMA: HOTEL</span>
+          <span class="count-pill" id="homeCount2">0 soal</span>
+        </div>
+        <h3 class="module-card-title">Modul 2</h3>
+        <div class="card-divider"></div>
+        <div class="module-card-bottom">
+          <div class="diff-tags">
+            <span class="diff-tag easy">Easy</span>
+            <span class="diff-tag medium">Medium</span>
+            <span class="diff-tag hard">Hard</span>
+          </div>
+          <button class="btn btn-teal btn-sm" data-open-module="2">Buka Modul 2 →</button>
+        </div>
+      </article>
+
+      <article class="module-card" data-open-module="3">
+        <div class="module-card-top">
+          <span class="theme-pill">TEMA: GYM</span>
+          <span class="count-pill" id="homeCount3">0 soal</span>
+        </div>
+        <h3 class="module-card-title">Modul 3</h3>
+        <div class="card-divider"></div>
+        <div class="module-card-bottom">
+          <div class="diff-tags">
+            <span class="diff-tag easy">Easy</span>
+            <span class="diff-tag medium">Medium</span>
+            <span class="diff-tag hard">Hard</span>
+          </div>
+          <button class="btn btn-teal btn-sm" data-open-module="3">Buka Modul 3 →</button>
+        </div>
+      </article>
+
+      <article class="module-card" data-open-module="4">
+        <div class="module-card-top">
+          <span class="theme-pill">TEMA: PASTRY</span>
+          <span class="count-pill" id="homeCount4">0 soal</span>
+        </div>
+        <h3 class="module-card-title">Modul 4</h3>
+        <div class="card-divider"></div>
+        <div class="module-card-bottom">
+          <div class="diff-tags">
+            <span class="diff-tag easy">Easy</span>
+            <span class="diff-tag medium">Medium</span>
+            <span class="diff-tag hard">Hard</span>
+          </div>
+          <button class="btn btn-teal btn-sm" data-open-module="4">Buka Modul 4 →</button>
+        </div>
+      </article>
+
+      <article class="module-card" data-open-module="5">
+        <div class="module-card-top">
+          <span class="theme-pill">TEMA: PASTRY</span>
+          <span class="count-pill" id="homeCount5">0 soal</span>
+        </div>
+        <h3 class="module-card-title">Modul 5</h3>
+        <div class="card-divider"></div>
+        <div class="module-card-bottom">
+          <div class="diff-tags">
+            <span class="diff-tag easy">Easy</span>
+            <span class="diff-tag medium">Medium</span>
+            <span class="diff-tag hard">Hard</span>
+          </div>
+          <button class="btn btn-teal btn-sm" data-open-module="5">Buka Modul 5 →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIEW 2: Pilih Tingkat Kesulitan -->
+  <section id="diffView" class="page-container hidden">
+    <h2 class="page-title">Pilih Tingkat Kesulitan</h2>
+    <p id="diffViewDesc" class="page-desc">Modul 2 — Tema Hotel · Pilih tingkatan sebelum memutar roda nomor soal.</p>
+
+    <div class="diff-cards-grid">
+      <article class="diff-card" data-open-diff="easy">
+        <div class="module-card-top">
+          <span class="diff-tag easy">Level 1</span>
+          <span class="mono-pill" id="diffTimeEasy">01:00</span>
+        </div>
+        <h3 class="module-card-title">Easy</h3>
+        <p class="diff-card-desc" id="diffDescEasy">Nomor soal acak tingkat Easy.</p>
+        <div class="card-divider"></div>
+        <div class="module-card-bottom">
+          <span class="muted small" id="diffCountEasy">0 Nomor</span>
+          <button class="btn btn-teal btn-sm" data-open-diff="easy">Pilih Easy →</button>
+        </div>
+      </article>
+
+      <article class="diff-card" data-open-diff="medium">
+        <div class="module-card-top">
+          <span class="diff-tag medium">Level 2</span>
+          <span class="mono-pill" id="diffTimeMedium">02:00</span>
+        </div>
+        <h3 class="module-card-title">Medium</h3>
+        <p class="diff-card-desc" id="diffDescMedium">Nomor soal acak tingkat Medium.</p>
+        <div class="card-divider"></div>
+        <div class="module-card-bottom">
+          <span class="muted small" id="diffCountMedium">0 Nomor</span>
+          <button class="btn btn-teal btn-sm" data-open-diff="medium">Pilih Medium →</button>
+        </div>
+      </article>
+
+      <article class="diff-card" data-open-diff="hard">
+        <div class="module-card-top">
+          <span class="diff-tag hard">Level 3</span>
+          <span class="mono-pill" id="diffTimeHard">03:00</span>
+        </div>
+        <h3 class="module-card-title">Hard</h3>
+        <p class="diff-card-desc" id="diffDescHard">Nomor soal acak tingkat Hard.</p>
+        <div class="card-divider"></div>
+        <div class="module-card-bottom">
+          <span class="muted small" id="diffCountHard">0 Nomor</span>
+          <button class="btn btn-teal btn-sm" data-open-diff="hard">Pilih Hard →</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIEW 3: Spin Roda Nomor Soal -->
+  <section id="spinView" class="page-container hidden">
+    <div class="spin-stage-card">
+      <div class="spin-stage-top">
+        <span id="stageBadge" class="stage-badge easy">Modul 2 · Easy</span>
+        <div class="spin-stage-controls">
+          <label class="toggle">
+            <input type="checkbox" id="chkRemoveAfterSpin" checked />
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Sembunyikan setelah keluar</span>
+          </label>
+          <button id="btnResetPool" class="btn btn-ghost btn-sm">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="wheel-wrapper">
+        <div class="wheel-pointer" aria-hidden="true">▼</div>
+        <canvas id="wheelCanvas" width="460" height="460"></canvas>
+        <button id="wheelCenterBtn" class="wheel-center" title="Klik untuk Spin">SPIN</button>
+      </div>
+
+      <p id="stageSubtitle" class="muted small">Siap diputar!</p>
+
+      <div id="emptyState" class="empty-state hidden">
+        <p>Semua soal di tingkat ini sudah keluar!</p>
+        <button id="btnEmptyReset" class="btn btn-teal btn-sm">↺ Reset Putaran</button>
+      </div>
+
+      <button id="btnSpin" class="btn btn-teal btn-spin">PUTAR RODA SOAL</button>
+    </div>
+  </section>
+
+  <!-- VIEW 4: Soal Terpilih & Timer Pengerjaan -->
+  <section id="questionView" class="page-container hidden">
+    <div class="question-layout">
+      <!-- Left: Question Card -->
+      <article class="panel question-panel">
+        <div class="question-top">
+          <div class="question-badges">
+            <span id="qCodeBadge" class="code-badge">Nomor 1 · M2-E1</span>
+            <span id="qDiffBadge" class="stage-badge easy">Easy · 01:00</span>
+          </div>
+          <span id="qModuleLabel" class="muted small">Modul 2 · Tema Hotel</span>
+        </div>
+        <div class="card-divider"></div>
+        <div id="qBodyText" class="question-main-text">Memuat soal...</div>
+      </article>
+
+      <!-- Right: Circular Timer Card -->
+      <aside class="panel timer-panel">
+        <div class="timer-header">
+          <div>
+            <h3>Timer Pengerjaan</h3>
+            <p class="muted small">Kontrol waktu manual untuk asisten lab</p>
+          </div>
+          <span id="timerStatusPill" class="count-pill">Siap</span>
+        </div>
+        <div class="card-divider"></div>
+
+        <div class="timer-ring-wrapper">
+          <svg class="timer-ring" viewBox="0 0 220 220">
+            <circle class="timer-ring-bg" cx="110" cy="110" r="96"></circle>
+            <circle id="timerRingProgress" class="timer-ring-progress" cx="110" cy="110" r="96"></circle>
+          </svg>
+          <div class="timer-ring-content">
+            <div id="timerDisplay" class="timer-display">01:00</div>
+            <div id="timerSubLabel" class="muted small">Durasi Easy</div>
+          </div>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <div class="timer-actions">
+          <button id="btnTimerToggle" class="btn btn-teal timer-start-btn">▶ Mulai Timer</button>
+          <button id="btnTimerAdd30" class="btn btn-ghost">+30 Detik</button>
+          <button id="btnTimerReset" class="btn btn-ghost icon-only" title="Reset Timer">↺</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Manage Questions Modal -->
+  <div id="manageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="manageTitle">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="manageTitle">Kelola Bank Soal</h2>
+          <p class="muted small">Perubahan otomatis tersimpan di browser (localStorage).</p>
+        </div>
+        <button id="btnCloseManage" class="icon-btn" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="manage-toolbar">
+        <select id="manageModule" class="input">
+          <option value="2">Modul 2 - Hotel</option>
+          <option value="3">Modul 3 - Gym</option>
+          <option value="4">Modul 4 - Pastry</option>
+          <option value="5">Modul 5 - Pastry</option>
+        </select>
+        <select id="manageDiff" class="input">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <div class="manage-io">
+          <button id="btnExportJson" class="btn btn-ghost btn-sm">⬇ Export JSON</button>
+          <button id="btnResetDefault" class="btn btn-danger-ghost btn-sm">↺ Default</button>
+        </div>
+      </div>
+
+      <form id="addQuestionForm" class="add-form">
+        <div class="add-form-row">
+          <input id="inputLabel" class="input" type="text" placeholder="Label (mis. Soal 10)" required maxlength="24" />
+          <input id="inputDuration" class="input input-sm" type="number" min="10" max="3600" placeholder="Detik (opsional)" />
+        </div>
+        <textarea id="inputText" class="input" rows="2" placeholder="Tulis isi soal di sini... (gunakan backtick `kode` untuk highlight SQL)" required></textarea>
+        <button type="submit" class="btn btn-teal btn-sm">+ Tambah Soal</button>
+      </form>
+
+      <div id="manageList" class="manage-list"></div>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
