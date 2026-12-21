@@ -568,12 +568,15 @@ document.getElementById('btnSound').addEventListener('click', () => {
   document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
 });
 
-document.getElementById('btnManage').addEventListener('click', () => {
-  manageModule.value = String(currentModule);
-  manageDiff.value = currentDiff;
-  renderManageList();
-  manageModal.classList.remove('hidden');
-});
+const btnManage = document.getElementById('btnManage');
+if (btnManage) {
+  btnManage.addEventListener('click', () => {
+    manageModule.value = String(currentModule);
+    manageDiff.value = currentDiff;
+    renderManageList();
+    manageModal.classList.remove('hidden');
+  });
+}
 document.getElementById('btnCloseManage').addEventListener('click', () => manageModal.classList.add('hidden'));
 manageModule.addEventListener('change', renderManageList);
 manageDiff.addEventListener('change', renderManageList);
